@@ -2,221 +2,957 @@
 
 {% block title %}Our Story{% endblock %}
 
+{% block stylesheets %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+{% endblock %}
+
 {% block body %}
 <style>
-  /* ===== Our Story — scoped editorial styling ===== */
-  /* Everything below is scoped under .story so it never touches other pages. */
-
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap');
+  /* ==========================================================
+     Our Story — "Morocco, 1950s — Reimagined for the Spaces of Today"
+     Everything is scoped under .story so no other page is touched.
+  ========================================================== */
 
   .story {
-    --obs-ivory: #FAF7F1;
-    --obs-ink: #2A2520;
-    --obs-taupe: #5C5147;
-    --obs-line: #E4DACB;
-    --obs-gold: #B7935F;
+    --ivory: #F5F0E7;
+    --ink: #292722;
+    --sepia: #8B735C;
+    --terracotta: #A96348;
+    --brass: #B7935F;
+    --sand: #D9C5A5;
+    --line: rgba(41, 39, 34, .16);
 
-    background: var(--obs-ivory);
-    color: var(--obs-ink);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: clip;
   }
 
-  /* Shared heading treatment — one serif for both major headings */
+  .story *,
+  .story *::before,
+  .story *::after { box-sizing: border-box; }
+
   .story h1,
-  .story h2 {
-    margin: 0;
-    color: var(--obs-ink);
+  .story h2,
+  .story h3,
+  .story p,
+  .story figure { margin: 0; }
+
+  .story img { display: block; max-width: 100%; }
+
+  .story a:focus-visible,
+  .story button:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 4px;
   }
 
-  /* "About us" / "Our teams" become small elegant eyebrows above the content */
-  .story .About-us > h1,
-  .story .Our-Teams > h1 {
-    font-size: 0.78rem;
+  .story .st-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  /* ---------- shared pieces ---------- */
+
+  .story .st-kicker {
+    display: inline-block;
+    font-size: .74rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--obs-taupe);
-    text-align: center;
-    margin: 0 0 1.5rem;
+    letter-spacing: .16em;
+    color: var(--sepia);
   }
 
-  .story .obs-rule {
-    width: 44px;
-    height: 1px;
-    background: var(--obs-gold);
-    margin: 0 auto 2.5rem;
-  }
-
-  /* ---------- About Us ---------- */
-
-  .story .About-us {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 6.5rem 1.5rem 6rem;
-    text-align: center;
-  }
-
-  .story .About-us .obs-heading {
-    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  .story .st-title {
+    font-family: var(--serif);
     font-weight: 500;
-    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-    line-height: 1.28;
-    max-width: 480px;
-    margin: 0 auto 2.25rem;
+    letter-spacing: -.02em;
+    line-height: 1.08;
   }
 
-  .story .About-us .obs-body {
-    max-width: 600px;
-    margin: 0 auto;
-    text-align: left;
-  }
-
-  .story .About-us .obs-body p {
-    font-size: 1.05rem;
-    line-height: 1.85;
-    color: var(--obs-taupe);
-    margin: 0 0 1.4rem;
-  }
-
-  .story .About-us .obs-body p:last-child {
-    margin-bottom: 0;
-  }
-
-  /* ---------- Our Teams ---------- */
-
-  .story .Our-Teams {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 1rem 1.5rem 7rem;
-  }
-
-  .story .obs-teams-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1fr;
-    gap: 4.5rem;
+  .story .st-btn {
+    display: inline-flex;
     align-items: center;
+    gap: .75rem;
+    padding: .95rem 1.6rem;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--ivory);
+    font: 600 .74rem/1 var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .35s ease, border-color .35s ease, color .35s ease;
   }
 
-  .story .obs-teams-media {
+  .story .st-btn:hover,
+  .story .st-btn:focus-visible {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--ivory);
+  }
+
+  .story .st-btn--ghost {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .story .st-btn--light {
+    background: var(--ivory);
+    border-color: var(--ivory);
+    color: var(--ink);
+  }
+
+  .story .st-btn--light:hover,
+  .story .st-btn--light:focus-visible {
+    background: var(--brass);
+    border-color: var(--brass);
+    color: var(--ink);
+  }
+
+  /* ==========================================================
+     1. HERO — a window into Morocco, 1950s
+  ========================================================== */
+
+  .story .st-hero {
+    --mx: 0;
+    --my: 0;
+    --sy: 0;
     position: relative;
-    overflow: hidden;
-    border: 1px solid var(--obs-line);
-    border-radius: 3px;
-    aspect-ratio: 4 / 5;
+    padding-block: clamp(3.5rem, 8vw, 7rem) clamp(4rem, 8vw, 7rem);
   }
 
-  .story .obs-teams-media img {
+  .story .st-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .story .st-hero__title {
+    margin: 1.25rem 0 1.5rem;
+    font-size: clamp(2.9rem, 6.2vw, 5.6rem);
+    line-height: .98;
+    letter-spacing: -.035em;
+  }
+
+  .story .st-hero__sub {
+    max-width: 30rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--brass);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    line-height: 1.55;
+    color: var(--sepia);
+  }
+
+  .story .st-hero__cta { margin-top: 2.5rem; }
+
+  /* layered architectural frame */
+  .story .st-stage {
+    position: relative;
+    width: min(100%, 460px);
+    margin-inline: auto;
+    aspect-ratio: 640 / 815;
+    perspective: 1200px;
+  }
+
+  .story .st-layer {
+    position: absolute;
+    transform: translate3d(
+      calc(var(--mx) * var(--d, 0) * 1px),
+      calc((var(--my) * var(--d, 0) + var(--sy) * var(--s, 0)) * 1px),
+      0
+    );
+    will-change: transform;
+  }
+
+  .story .st-layer--back {
+    --d: 26;
+    --s: -.06;
+    inset: 6% -9% -5% 11%;
+    border: 1px solid var(--terracotta);
+    border-radius: 999px 999px 0 0;
+    opacity: .75;
+  }
+
+  .story .st-layer--mid {
+    --d: 14;
+    --s: -.03;
+    inset: 2% -4% -2% 5%;
+    background: var(--sand);
+    border-radius: 999px 999px 0 0;
+    box-shadow: 0 30px 60px -34px rgba(41, 39, 34, .5);
+  }
+
+  .story .st-layer--front {
+    --d: 0;
+    inset: 0 4% 0 0;
+    padding: 12px;
+    background: var(--ivory);
+    border: 1px solid var(--brass);
+    border-radius: 999px 999px 0 0;
+    box-shadow:
+      0 2px 4px rgba(41, 39, 34, .08),
+      0 34px 60px -26px rgba(41, 39, 34, .55);
+  }
+
+  .story .st-layer--front .st-arch {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 999px 999px 0 0;
+  }
+
+  .story .st-arch img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.6s ease;
+    object-position: 40% 30%;
   }
 
-  .story .obs-teams-media:hover img {
-    transform: scale(1.045);
+  .story .st-stamp {
+    --d: -10;
+    --s: .03;
+    right: -2%;
+    bottom: 7%;
+    padding: .7rem 1rem;
+    background: var(--ink);
+    color: var(--ivory);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    white-space: nowrap;
+    box-shadow: 0 14px 28px -14px rgba(41, 39, 34, .7);
   }
 
-  .story .obs-teams-content h2 {
-    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
-    font-weight: 500;
-    font-size: clamp(1.55rem, 2.6vw, 2.15rem);
-    line-height: 1.32;
-    margin-bottom: 1.6rem;
+  /* ==========================================================
+     2. THE ARCHIVE — Morocco through time
+  ========================================================== */
+
+  .story .st-archive {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    border-top: 1px solid var(--line);
   }
 
-  .story .obs-teams-content .obs-rule {
-    margin: 0 0 1.6rem;
+  .story .st-archive__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: end;
+    gap: 2rem 4rem;
+    margin-bottom: clamp(3rem, 7vw, 6rem);
   }
 
-  .story .obs-teams-content p {
-    font-size: 1.02rem;
+  .story .st-archive__head h2 {
+    font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  }
+
+  .story .st-archive__head p {
+    color: var(--sepia);
     line-height: 1.8;
-    color: var(--obs-taupe);
-    max-width: 46ch;
-    margin: 0 0 1.25rem;
   }
 
-  .story .obs-teams-content p:last-child {
+  .story .st-archive__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+    row-gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .story .st-plate { position: relative; }
+
+  .story .st-plate__img {
+    overflow: hidden;
+    background: var(--sand);
+    box-shadow: 0 26px 44px -30px rgba(41, 39, 34, .55);
+  }
+
+  .story .st-plate__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .9s ease;
+  }
+
+  .story .st-plate:hover .st-plate__img img { transform: scale(1.035); }
+
+  .story .st-plate figcaption {
+    max-width: 26rem;
+    margin-top: .9rem;
+    padding-top: .7rem;
+    border-top: 1px solid var(--line);
+    font-size: .84rem;
+    line-height: 1.65;
+    color: var(--sepia);
+  }
+
+  .story .st-plate figcaption strong {
+    display: block;
+    margin-bottom: .15rem;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.02rem;
+    color: var(--ink);
+  }
+
+  /* asymmetrical placement */
+  .story .st-plate--d { grid-column: 1 / span 7; }
+  .story .st-plate--d .st-plate__img { aspect-ratio: 736 / 569; }
+
+  .story .st-plate--e { grid-column: 9 / span 4; margin-top: clamp(0rem, 8vw, 6rem); }
+  /* crops the printed caption strip at the bottom; the caption is repeated below */
+  .story .st-plate--e .st-plate__img { aspect-ratio: 480 / 350; }
+  .story .st-plate--e .st-plate__img img { object-position: top; }
+
+  /* curtain reveal on archive plates only */
+  .story.is-ready .st-plate .st-plate__img {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.1s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .story.is-ready .st-plate.is-in .st-plate__img { clip-path: inset(0 0 0 0); }
+
+  /* ==========================================================
+     3. PAST MEETS PRESENT — 3D transition
+  ========================================================== */
+
+  .story .st-bridge {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .story .st-bridge__grid {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .story .st-bridge .st-kicker { color: var(--sand); }
+
+  .story .st-bridge h2 {
+    margin: 1rem 0 1.4rem;
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+  }
+
+  .story .st-bridge p {
+    max-width: 30rem;
+    line-height: 1.85;
+    color: rgba(245, 240, 231, .72);
+  }
+
+  .story .st-scene {
+    --rx: 0deg;
+    --ry: -10deg;
+    position: relative;
+    width: min(100%, 620px);
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+    perspective: 1400px;
+  }
+
+  .story .st-scene__inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform .35s ease-out;
+  }
+
+  .story .st-scene.is-live .st-scene__inner { transition: transform .12s linear; }
+
+  /* contemporary plate: fine architectural grid */
+  .story .st-plane {
+    position: absolute;
+    inset: 4% 0 4% 6%;
+    transform: translateZ(-90px);
+    border: 1px solid rgba(217, 197, 165, .35);
+    background:
+      linear-gradient(rgba(217, 197, 165, .12) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(217, 197, 165, .12) 1px, transparent 1px) 0 0 / 44px 44px,
+      rgba(245, 240, 231, .04);
+  }
+
+  .story .st-frame-outer {
+    position: absolute;
+    left: 10%;
+    top: 0;
+    width: 62%;
+    aspect-ratio: 480 / 643;
+    transform: translateZ(-30px);
+    border: 1px solid var(--terracotta);
+    border-radius: 999px 999px 0 0;
+  }
+
+  .story .st-frame {
+    position: absolute;
+    left: 6%;
+    top: 5%;
+    width: 62%;
+    aspect-ratio: 480 / 643;
+    padding: 10px;
+    transform: translateZ(20px);
+    background: var(--ivory);
+    border: 1px solid var(--brass);
+    border-radius: 999px 999px 0 0;
+    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .8);
+  }
+
+  .story .st-frame .st-arch {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 999px 999px 0 0;
+  }
+
+  .story .st-frame .st-arch img { object-position: 50% 40%; }
+
+  /* the present, emerging in front of the photograph */
+  .story .st-now {
+    position: absolute;
+    right: 0;
+    bottom: 8%;
+    width: min(54%, 300px);
+    padding: 1.4rem 1.4rem 1.5rem;
+    transform: translateZ(110px);
+    background: rgba(245, 240, 231, .94);
+    color: var(--ink);
+    border-top: 3px solid var(--terracotta);
+    box-shadow: 0 40px 60px -26px rgba(0, 0, 0, .75);
+  }
+
+  .story .st-now__label {
+    display: block;
+    margin-bottom: .6rem;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    color: var(--sepia);
+  }
+
+  .story .st-now__text {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+
+  .story .st-now__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .story .st-now__tags li {
+    padding: .3rem .65rem;
+    border: 1px solid var(--line);
+    font-size: .72rem;
+    color: var(--sepia);
+  }
+
+  /* ==========================================================
+     4. OUR PHILOSOPHY
+  ========================================================== */
+
+  .story .st-philo {
+    padding-block: clamp(4.5rem, 10vw, 9rem);
+  }
+
+  .story .st-philo__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .story .st-philo h2 {
+    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+    line-height: 1.02;
+    position: sticky;
+    top: 7rem;
+  }
+
+  .story .st-philo__body p {
+    max-width: 34rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.04rem;
+    line-height: 1.9;
+    color: #5b5247;
+  }
+
+  .story .st-philo__note {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: .84rem;
+    line-height: 1.7;
+    color: var(--sepia);
+  }
+
+  /* ==========================================================
+     5. THE PEOPLE BEHIND BOOK MY SPACE
+  ========================================================== */
+
+  .story .st-team {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    background: #ECE4D4;
+  }
+
+  .story .st-team__grid {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+
+  .story .st-team__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    transform-style: preserve-3d;
+  }
+
+  .story .st-team__media::before {
+    content: "";
+    position: absolute;
+    inset: 1.4rem -1.4rem -1.4rem 1.4rem;
+    border: 1px solid var(--brass);
+    border-radius: 999px 999px 0 0;
+  }
+
+  .story .st-team__photo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 999px 999px 0 0;
+    box-shadow: 0 34px 56px -30px rgba(41, 39, 34, .6);
+  }
+
+  .story .st-team__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .9s ease;
+  }
+
+  .story .st-team__media:hover .st-team__photo img { transform: scale(1.04); }
+
+  .story .st-team__content h2 {
+    margin: 1rem 0 1.5rem;
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  }
+
+  .story .st-team__content p {
+    max-width: 34rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.85;
+    color: #5b5247;
+  }
+
+  .story .st-team__content p:last-child {
     margin-bottom: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink);
   }
 
-  /* ---------- Tablet ---------- */
+  /* ==========================================================
+     6. CLOSING
+  ========================================================== */
+
+  .story .st-close {
+    padding-block: clamp(5rem, 11vw, 10rem);
+    background: var(--ink);
+    color: var(--ivory);
+    text-align: center;
+  }
+
+  .story .st-close h2 {
+    max-width: 16ch;
+    margin: 0 auto 1.5rem;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    line-height: 1.04;
+  }
+
+  .story .st-close p {
+    max-width: 30rem;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+    color: rgba(245, 240, 231, .72);
+  }
+
+  /* ==========================================================
+     RESPONSIVE
+  ========================================================== */
+
   @media (max-width: 991px) {
-    .story .About-us {
-      padding: 5rem 1.5rem 4.5rem;
-    }
+    .story .st-hero__grid,
+    .story .st-bridge__grid,
+    .story .st-philo__grid,
+    .story .st-team__grid,
+    .story .st-archive__head { grid-template-columns: 1fr; }
 
-    .story .Our-Teams {
-      padding: 0.5rem 1.5rem 5rem;
-    }
-
-    .story .obs-teams-grid {
-      gap: 2.75rem;
-    }
+    .story .st-stage { width: min(82%, 420px); margin-top: 1rem; }
+    .story .st-philo h2 { position: static; }
+    .story .st-scene { width: min(100%, 520px); }
   }
 
-  /* ---------- Mobile ---------- */
   @media (max-width: 767px) {
-    .story .About-us {
-      padding: 4rem 1.25rem 3.5rem;
+    .story .st-archive__grid { grid-template-columns: 1fr; }
+
+    .story .st-plate--d,
+    .story .st-plate--e {
+      grid-column: 1 / -1;
+      margin-top: 0;
     }
 
-    .story .Our-Teams {
-      padding: 0 1.25rem 4rem;
-    }
+    .story .st-plate--e { width: 78%; margin-left: auto; }
 
-    .story .obs-teams-grid {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
+    .story .st-stamp { right: 0; }
 
-    .story .obs-teams-media {
-      aspect-ratio: 16 / 11;
-    }
-
-    .story .obs-teams-content p {
-      max-width: 100%;
-    }
+    .story .st-now { width: 62%; transform: translateZ(70px); }
+    .story .st-team__media::before { inset: 1rem -.6rem -1rem .6rem; }
   }
+
+  /* ==========================================================
+     REDUCED MOTION
+  ========================================================== */
 
   @media (prefers-reduced-motion: reduce) {
-    .story .obs-teams-media img {
+    .story .st-layer { transform: none; will-change: auto; }
+
+    .story .st-scene__inner,
+    .story .st-scene.is-live .st-scene__inner { transition: none; }
+
+    .story .st-plate__img img,
+    .story .st-team__photo img,
+    .story .st-btn { transition: none; }
+
+    .story.is-ready .st-plate .st-plate__img {
+      clip-path: none;
       transition: none;
     }
   }
 </style>
 
 <div class="main_contain">
-  <div class="story ">
-  <div class="About-us">
-  <h1>About us</h1>
-  <h2 class="obs-heading">A Space Designed for Every Experience</h2>
-  <div class="obs-rule"></div>
-  <div class="obs-body">
-  <p>Book My Space was created with a simple idea: finding the right workspace should feel as effortless as arriving somewhere you truly belong.</p>
-  <p>From quiet individual spaces to inspiring meeting rooms, we bring together carefully selected environments designed for focus, collaboration, creativity, and connection.</p>
-  <p>Every space has its own atmosphere, character, and purpose. Our mission is to make discovering and booking these places simple, while creating experiences that stay with you long after you leave.</p>
-  <p>Discover Book My Space — where every space tells a story.</p>
-  </div>
-  </div>
-  <div class="Our-Teams">
-  <h1>
-  Our teams 
-  </h1>
-  <div class="obs-teams-grid">
-    <div class="obs-teams-media">
-      <img src="{{ asset('assets/spark/images/story_2.jpg') }}"/>
-    </div>
-    <div class="obs-teams-content">
-      <h2>The People Behind Book My Space</h2>
-      <div class="obs-rule" style="margin-left:0;"></div>
-      <p>Behind every space and every experience is a team passionate about creating places where people can work, connect, and feel inspired.</p>
-      <p>Our team brings together creativity, technology, and hospitality to make every step of your journey simple and seamless — from discovering the perfect space to making it yours.</p>
-      <p>Together, we are building more than a booking platform. We are creating a community of inspiring spaces and memorable experiences.</p>
-      <p>Meet the people who bring Book My Space to life.</p>
-    </div>
-  </div>
-  </div>
+  <div class="story" id="story">
+
+    {# =====================================================
+       1. HERO
+    ===================================================== #}
+    <header class="st-hero" id="st-hero">
+      <div class="st-wrap st-hero__grid">
+
+        <div class="st-hero__copy">
+          <span class="st-kicker">Our story</span>
+
+          <h1 class="st-title st-hero__title">Every Space Holds a Story.</h1>
+
+          <p class="st-hero__sub">
+            Rooted in Moroccan Heritage. Designed for the Way We Connect Today.
+          </p>
+
+          <div class="st-hero__cta">
+            <a class="st-btn st-btn--ghost" href="#st-archive" data-scroll>Discover Our Story</a>
+          </div>
+        </div>
+
+        <div class="st-stage">
+          <div class="st-layer st-layer--back" aria-hidden="true"></div>
+          <div class="st-layer st-layer--mid" aria-hidden="true"></div>
+
+          <div class="st-layer st-layer--front">
+            <div class="st-arch">
+              <img
+                src="{{ asset('assets/spark/images/story_3.jpg') }}"
+                width="640" height="815"
+                alt="Black-and-white photograph of a man in a tweed jacket leaning over a desk beside a smiling boy in a fez, both looking down at a page."
+                fetchpriority="high"
+              >
+            </div>
+          </div>
+
+          <span class="st-layer st-stamp">MOROCCO &middot; 1950s</span>
+        </div>
+
+      </div>
+    </header>
+
+
+    {# =====================================================
+       2. THE ARCHIVE
+    ===================================================== #}
+    <section class="st-archive" id="st-archive" aria-labelledby="st-archive-title">
+      <div class="st-wrap">
+
+        <div class="st-archive__head">
+          <div>
+            <span class="st-kicker">The archive</span>
+            <h2 class="st-title" id="st-archive-title" style="margin-top:1rem;">Morocco, through time.</h2>
+          </div>
+          <p>
+            Photographs from our collection of mid-century Morocco, shown as they are.
+            They remind us that places are defined by the people who gather in them.
+          </p>
+        </div>
+
+        <div class="st-archive__grid">
+
+          <figure class="st-plate st-plate--d">
+            <div class="st-plate__img">
+              <img
+                src="{{ asset('assets/spark/images/story_6.jpg') }}"
+                width="736" height="569"
+                loading="lazy"
+                alt="Black-and-white photograph of many men in white hooded garments seated on cushions in front of a patterned tiled wall, with silver tea trays and samovars in the foreground."
+              >
+            </div>
+            <figcaption>
+              <strong>A gathering around tea</strong>
+              Men in white garments seated together before a tiled wall, silver tea service in the foreground.
+            </figcaption>
+          </figure>
+
+          <figure class="st-plate st-plate--e">
+            <div class="st-plate__img">
+              <img
+                src="{{ asset('assets/spark/images/story_5.jpg') }}"
+                width="480" height="382"
+                loading="lazy"
+                alt="Black-and-white photograph of five young men at a wood-panelled bar, one in a uniform cap."
+              >
+            </div>
+            <figcaption>
+              <strong>Rabat, 1960</strong>
+              Armand Soudry au bar accoudé avec ses amis à l'Aquarium en sous-sol du cinéma Marignan à Rabat. 1960. RolBen.
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+
+    {# =====================================================
+       3. PAST MEETS PRESENT
+    ===================================================== #}
+    <section class="st-bridge" aria-labelledby="st-bridge-title">
+      <div class="st-wrap st-bridge__grid">
+
+        <div>
+          <span class="st-kicker">Past meets present</span>
+          <h2 class="st-title" id="st-bridge-title">The photograph stays. The space around it changes.</h2>
+          <p>
+            Rooms are still where we learn, talk and decide things together.
+            What has changed is how we find them, and how freely we can use them.
+          </p>
+        </div>
+
+        <div class="st-scene" id="st-scene">
+          <div class="st-scene__inner">
+            <div class="st-plane" aria-hidden="true"></div>
+            <div class="st-frame-outer" aria-hidden="true"></div>
+
+            <div class="st-frame">
+              <div class="st-arch">
+                <img
+                  src="{{ asset('assets/spark/images/story_4.jpg') }}"
+                  width="480" height="643"
+                  loading="lazy"
+                  alt="The sunlit street photograph shown inside an arched frame."
+                >
+              </div>
+            </div>
+
+            <div class="st-now">
+              <span class="st-now__label">TODAY</span>
+              <p class="st-now__text">A quiet table, a meeting room, an hour to focus.</p>
+              <ul class="st-now__tags" aria-label="Ways to use a space">
+                <li>Focus</li>
+                <li>Meet</li>
+                <li>Create</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    {# =====================================================
+       4. OUR PHILOSOPHY
+    ===================================================== #}
+    <section class="st-philo" aria-labelledby="st-philo-title">
+      <div class="st-wrap st-philo__grid">
+
+        <h2 class="st-title" id="st-philo-title">Spaces Change. Stories Remain.</h2>
+
+        <div class="st-philo__body">
+          <p>Book My Space was created with a simple idea: finding the right workspace should feel as effortless as arriving somewhere you truly belong.</p>
+          <p>From quiet individual spaces to inspiring meeting rooms, we bring together carefully selected environments designed for focus, collaboration, creativity, and connection.</p>
+          <p>Every space has its own atmosphere, character, and purpose. Our mission is to make discovering and booking these places simple, while creating experiences that stay with you long after you leave.</p>
+          <p>The way we work has become more flexible, but the need for a good place to think, meet and make things has not changed.</p>
+
+          <p class="st-philo__note">
+            The historical photographs on this page honour Moroccan heritage and inspire our design.
+            They are not part of Book My Space's own history.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    {# =====================================================
+       5. THE PEOPLE BEHIND BOOK MY SPACE
+    ===================================================== #}
+    <section class="st-team" aria-labelledby="st-team-title">
+      <div class="st-wrap st-team__grid">
+
+        <div class="st-team__media">
+          <div class="st-team__photo">
+            <img
+              src="{{ asset('assets/spark/images/story_2.jpg') }}"
+              alt="The Book My Space team"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <div class="st-team__content">
+          <span class="st-kicker">Our teams</span>
+          <h2 class="st-title" id="st-team-title">The People Behind Book My Space</h2>
+
+          <p>Behind every space and every experience is a team passionate about creating places where people can work, connect, and feel inspired.</p>
+          <p>Our team brings together creativity, technology, and hospitality to make every step of your journey simple and seamless — from discovering the perfect space to making it yours.</p>
+          <p>Together, we are building more than a booking platform. We are creating a community of inspiring spaces and memorable experiences.</p>
+          <p>Meet the people who bring Book My Space to life.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    {# =====================================================
+       6. CLOSING
+    ===================================================== #}
+    <section class="st-close" aria-labelledby="st-close-title">
+      <div class="st-wrap">
+        <h2 class="st-title" id="st-close-title">From Morocco's Timeless Heritage to Your Next Great Idea.</h2>
+        <p>Discover spaces that inspire the way you work, meet, and create.</p>
+        <a class="st-btn st-btn--light" href="{{ path('app_rooms') }}">Explore our spaces</a>
+      </div>
+    </section>
+
   </div>
 </div>
+
+<script>
+(function () {
+  var root = document.getElementById('story');
+  if (!root) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* smooth scroll for the hero button (plain anchor still works without JS) */
+  var scrollBtn = root.querySelector('[data-scroll]');
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', function (e) {
+      var target = document.querySelector(scrollBtn.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  if (reduce) return;
+
+  /* archive plates: curtain reveal */
+  var plates = root.querySelectorAll('.st-plate');
+  if ('IntersectionObserver' in window) {
+    root.classList.add('is-ready');
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.18 });
+    plates.forEach(function (p) { io.observe(p); });
+  }
+
+  /* hero: pointer + scroll parallax */
+  var hero = document.getElementById('st-hero');
+  var scene = document.getElementById('st-scene');
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = Math.min(window.scrollY, 700);
+      if (hero) hero.style.setProperty('--sy', y.toFixed(0));
+
+      /* scene: tilt follows scroll progress when the pointer is not driving it */
+      if (scene && !scene.classList.contains('is-live')) {
+        var r = scene.getBoundingClientRect();
+        var vh = window.innerHeight || 1;
+        var p = 1 - (r.top + r.height / 2) / vh;      // ~0 below, ~1 above
+        p = Math.max(0, Math.min(1, p));
+        scene.style.setProperty('--ry', (-14 + p * 22).toFixed(1) + 'deg');
+        scene.style.setProperty('--rx', ((.5 - p) * 6).toFixed(1) + 'deg');
+      }
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  if (!finePointer) return;
+
+  if (hero) {
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+      hero.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+    });
+    hero.addEventListener('mouseleave', function () {
+      hero.style.setProperty('--mx', '0');
+      hero.style.setProperty('--my', '0');
+    });
+  }
+
+  /* scene: tilt in perspective on hover */
+  if (scene) {
+    scene.addEventListener('mousemove', function (e) {
+      var r = scene.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      scene.classList.add('is-live');
+      scene.style.setProperty('--ry', (x * 26).toFixed(1) + 'deg');
+      scene.style.setProperty('--rx', (-y * 16).toFixed(1) + 'deg');
+    });
+    scene.addEventListener('mouseleave', function () {
+      scene.classList.remove('is-live');
+      onScroll();
+    });
+  }
+})();
+</script>
 {% endblock %}

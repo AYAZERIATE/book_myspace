@@ -190,6 +190,143 @@
     }
 
     /* =========================
+       WHY BOOK MY SPACE
+    ========================= */
+
+    .discover-why {
+        --why-terracotta: #a96348;
+        --why-brass: #b7935f;
+        --why-sand: #d9c5a5;
+
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 1.5rem clamp(4.5rem, 9vw, 8rem);
+    }
+
+    .discover-why__panel {
+        padding: clamp(2.75rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 4.5rem);
+        background: var(--discover-paper);
+        border: 1px solid var(--discover-line);
+    }
+
+    .discover-why__header {
+        max-width: 640px;
+        margin: 0 auto clamp(2.75rem, 6vw, 4.5rem);
+        text-align: center;
+    }
+
+    .discover-why__header h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.1rem, 4vw, 3.4rem);
+        font-weight: 400;
+        letter-spacing: -.03em;
+        line-height: 1.08;
+    }
+
+    .discover-why__lead {
+        margin: 0;
+        color: var(--discover-muted);
+        line-height: 1.75;
+    }
+
+    .discover-why__list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(2.25rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 3rem);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .discover-why__item {
+        min-width: 0;
+        perspective: 700px;
+    }
+
+    /* Arch-shaped icon tile with a layer behind it */
+    .discover-why__icon {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 100px;
+        margin-bottom: 1.75rem;
+        color: var(--why-terracotta);
+        background: var(--discover-paper);
+        border: 1px solid var(--why-brass);
+        border-radius: 999px 999px 0 0;
+        box-shadow: 0 18px 28px -20px rgba(34, 32, 28, .5);
+        transition: transform .45s ease, box-shadow .45s ease;
+    }
+
+    .discover-why__icon::before {
+        content: "";
+        position: absolute;
+        inset: 8px -8px -8px 8px;
+        z-index: -1;
+        background: rgba(217, 197, 165, .32);
+        border: 1px solid var(--why-sand);
+        border-radius: 999px 999px 0 0;
+        transition: inset .45s ease;
+    }
+
+    .discover-why__icon svg {
+        width: 40px;
+        height: 40px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .discover-why__icon .discover-why__dot {
+        fill: currentColor;
+        stroke: none;
+    }
+
+    .discover-why__item:hover .discover-why__icon {
+        transform: translateY(-5px) rotateY(-9deg);
+        box-shadow: 0 28px 34px -22px rgba(34, 32, 28, .55);
+    }
+
+    .discover-why__item:hover .discover-why__icon::before {
+        inset: 12px -12px -12px 12px;
+    }
+
+    .discover-why__item h3 {
+        margin: 0 0 .7rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.25rem, 1.8vw, 1.45rem);
+        font-weight: 400;
+        letter-spacing: -.01em;
+        line-height: 1.25;
+    }
+
+    .discover-why__item p {
+        margin: 0;
+        max-width: 26ch;
+        color: var(--discover-muted);
+        font-size: .95rem;
+        line-height: 1.75;
+    }
+
+    /* Gentle reveal: only applied when JS is running and motion is allowed */
+    .discover-why.is-ready .discover-why__item {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+        transition-delay: calc(var(--i, 0) * 90ms);
+    }
+
+    .discover-why.is-ready .discover-why__item.is-in {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* =========================
        REVIEWS
     ========================= */
 
@@ -295,8 +432,99 @@
     }
 
     /* =========================
+       3D EFFECTS
+    ========================= */
+
+    .discover-card,
+    .discover-review-card,
+    .discover-story__image {
+        --rx: 0deg;
+        --ry: 0deg;
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+        transition: transform .25s ease, box-shadow .4s ease;
+        will-change: transform;
+        box-shadow:
+            0 1px 0 rgba(255, 255, 255, .6) inset,
+            0 14px 28px -16px rgba(34, 32, 28, .22);
+    }
+
+    .discover-card:hover,
+    .discover-review-card:hover {
+        transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(18px);
+        box-shadow:
+            0 1px 0 rgba(255, 255, 255, .6) inset,
+            0 30px 50px -22px rgba(34, 32, 28, .35);
+    }
+
+    /* Light glare that follows the cursor */
+    .discover-card::after,
+    .discover-review-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 253, 249, .45), transparent 55%);
+        transition: opacity .3s ease;
+    }
+
+    .discover-card:hover::after,
+    .discover-review-card:hover::after {
+        opacity: 1;
+    }
+
+    /* Layered depth on the hero title */
+    .discover-hero h1 {
+        text-shadow:
+            1px 1px 0 rgba(168, 139, 87, .25),
+            2px 2px 0 rgba(168, 139, 87, .18),
+            3px 3px 0 rgba(168, 139, 87, .12),
+            6px 10px 18px rgba(34, 32, 28, .12);
+    }
+
+    /* Pressable 3D button */
+    .discover-story__button {
+        box-shadow: 0 5px 0 #000, 0 10px 18px -6px rgba(34, 32, 28, .4);
+        transition: background .35s ease, border-color .35s ease, color .35s ease,
+                    transform .15s ease, box-shadow .15s ease;
+    }
+
+    .discover-story__button:hover,
+    .discover-story__button:focus-visible {
+        box-shadow: 0 5px 0 #7d6740, 0 10px 18px -6px rgba(34, 32, 28, .4);
+    }
+
+    .discover-story__button:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #7d6740, 0 3px 8px -4px rgba(34, 32, 28, .4);
+    }
+
+    @media (prefers-reduced-motion: reduce), (hover: none) {
+
+        .discover-card,
+        .discover-review-card,
+        .discover-story__image {
+            transform: none !important;
+        }
+    }
+
+    /* =========================
        RESPONSIVE
     ========================= */
+
+    @media (max-width: 991.98px) {
+
+        .discover-why__list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .discover-why__item p {
+            max-width: 34ch;
+        }
+    }
 
     @media (max-width: 767.98px) {
 
@@ -320,6 +548,33 @@
 
     @media (max-width: 520px) {
 
+        .discover-why__list {
+            grid-template-columns: 1fr;
+        }
+
+        .discover-why__item {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            column-gap: 1.5rem;
+            align-items: start;
+        }
+
+        .discover-why__icon {
+            grid-row: 1 / span 2;
+            width: 68px;
+            height: 82px;
+            margin-bottom: 0;
+        }
+
+        .discover-why__icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .discover-why__item p {
+            max-width: none;
+        }
+
         .discover-review-grid {
             grid-template-columns: 1fr;
         }
@@ -339,10 +594,29 @@
         }
     }
 
+    @media (hover: none) {
+
+        .discover-why__item:hover .discover-why__icon {
+            transform: none;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
         .discover-card img,
-        .discover-country-card img {
+        .discover-country-card img,
+        .discover-why__icon,
+        .discover-why__icon::before {
+            transition: none;
+        }
+
+        .discover-why__item:hover .discover-why__icon {
+            transform: none;
+        }
+
+        .discover-why.is-ready .discover-why__item {
+            opacity: 1;
+            transform: none;
             transition: none;
         }
     }
@@ -439,34 +713,109 @@
 
         </article>
 
+    </section>
 
-        <article class="discover-card">
 
-            <div class="discover-card__image">
+    <section
+        class="discover-why"
+        aria-labelledby="discover-why-heading"
+    >
 
-                <img
-                    src="{{ asset('assets/spark/images/discover_2.jpg') }}"
-                    alt="Discover our amenities"
-                >
+        <div class="discover-why__panel">
 
-            </div>
+            <header class="discover-why__header">
 
-            <div class="discover-card__content">
-
-                <h2>
-                    <a href="{{ path('app_amenities') }}">
-                        Discover our amenities →
-                    </a>
-                </h2>
-
-                <p>
-                    From high-speed Wi-Fi to comfortable lounges,
-                    discover everything designed around your experience.
+                <p class="discover-eyebrow">
+                    Why Book My Space?
                 </p>
 
-            </div>
+                <h2 id="discover-why-heading">
+                    A Better Way to Find Your Space.
+                </h2>
 
-        </article>
+                <div class="discover-rule" aria-hidden="true"></div>
+
+                <p class="discover-why__lead">
+                    Discover places that inspire you to focus, meet,
+                    collaborate, and create.
+                </p>
+
+            </header>
+
+
+            <ul class="discover-why__list" role="list">
+
+                <li class="discover-why__item" style="--i: 0">
+
+                    <span class="discover-why__icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                            <rect x="8" y="10" width="32" height="30" rx="3"/>
+                            <path d="M8 19h32M16 6v7M32 6v7"/>
+                            <path d="M18 29l5 5 9-10"/>
+                        </svg>
+                    </span>
+
+                    <h3>Easy Booking</h3>
+
+                    <p>Find and reserve a workspace or meeting room that fits your needs.</p>
+
+                </li>
+
+                <li class="discover-why__item" style="--i: 1">
+
+                    <span class="discover-why__icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                            <rect x="7" y="9" width="34" height="30" rx="2"/>
+                            <rect x="12" y="14" width="24" height="20"/>
+                            <circle cx="19" cy="21" r="3"/>
+                            <path d="M12 34l9-9 6 6 4-4 5 7"/>
+                        </svg>
+                    </span>
+
+                    <h3>Make Informed Choices</h3>
+
+                    <p>Explore available space details, photographs, and reviews where provided.</p>
+
+                </li>
+
+                <li class="discover-why__item" style="--i: 2">
+
+                    <span class="discover-why__icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                            <path d="M12 40V22a12 12 0 0 1 24 0v18"/>
+                            <path d="M7 40h34"/>
+                            <path d="M24 10v7"/>
+                            <circle cx="24" cy="19.5" r="2.5"/>
+                            <path d="M18 32h12M20 32v8M28 32v8"/>
+                        </svg>
+                    </span>
+
+                    <h3>Spaces for Every Need</h3>
+
+                    <p>Discover different environments for working, meeting, and creating.</p>
+
+                </li>
+
+                <li class="discover-why__item" style="--i: 3">
+
+                    <span class="discover-why__icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                            <path d="M10 10h28a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H22l-8 7v-7h-4a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/>
+                            <circle class="discover-why__dot" cx="17" cy="21" r="1.4"/>
+                            <circle class="discover-why__dot" cx="24" cy="21" r="1.4"/>
+                            <circle class="discover-why__dot" cx="31" cy="21" r="1.4"/>
+                        </svg>
+                    </span>
+
+                    <h3>Support When You Need It</h3>
+
+                    <p>Find help through the support options available on our platform.</p>
+
+                </li>
+
+            </ul>
+
+        </div>
 
     </section>
 
@@ -557,5 +906,55 @@
     </section>
 
 </main>
+
+<script>
+    (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return;
+
+        var MAX = 7; // max tilt in degrees
+
+        document.querySelectorAll('.discover-card, .discover-review-card').forEach(function (el) {
+            el.addEventListener('mousemove', function (e) {
+                var r = el.getBoundingClientRect();
+                var x = (e.clientX - r.left) / r.width;
+                var y = (e.clientY - r.top) / r.height;
+
+                el.style.setProperty('--ry', ((x - .5) * 2 * MAX).toFixed(2) + 'deg');
+                el.style.setProperty('--rx', ((.5 - y) * 2 * MAX).toFixed(2) + 'deg');
+                el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+                el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+            });
+
+            el.addEventListener('mouseleave', function () {
+                el.style.setProperty('--rx', '0deg');
+                el.style.setProperty('--ry', '0deg');
+            });
+        });
+    })();
+
+    /* Why Book My Space: gentle staggered reveal */
+    (function () {
+        var section = document.querySelector('.discover-why');
+
+        if (!section) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+
+        section.classList.add('is-ready');
+
+        var observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        section.querySelectorAll('.discover-why__item').forEach(function (item) {
+            observer.observe(item);
+        });
+    })();
+</script>
 
 {% endblock %}

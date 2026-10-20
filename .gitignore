@@ -19,3 +19,11 @@
 /assets/vendor/
 ###< symfony/asset-mapper ###
 /.env
+/.env
+/.env.dev
+/.env.local
+/.env.local.php
+
+/.env.dev
+
+/.env.dev
