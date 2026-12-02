@@ -1030,7 +1030,7 @@
                             <i class="bi bi-chevron-down"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end booking-dropdown" aria-label="Admin menu">
-                            {% for item in adminNavItems %}
+                            {% for item in adminNavItems|default([]) %}
                                 <li>
                                     {% if item.route %}
                                         <a class="dropdown-item" href="{{ path(item.route) }}">{{ item.label }}</a>
@@ -1062,7 +1062,7 @@
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end booking-dropdown" aria-label="Profile menu">
                             <li><span class="booking-dropdown-label">{{ displayName }}</span></li>
-                            {% for item in accountNavItems %}
+                            {% for item in accountNavItems|default([]) %}
                                 <li>
                                     {% if item.route %}
                                         <a class="dropdown-item" href="{{ path(item.route) }}"><i class="bi {{ item.icon }}"></i> {{ item.label }}</a>
@@ -1072,7 +1072,7 @@
                                 </li>
                             {% endfor %}
                             <li><hr class="dropdown-divider"></li>
-                            <li><button class="dropdown-item text-danger" type="button" disabled><i class="bi bi-box-arrow-right"></i> Logout</button></li>
+                            <li><a class="dropdown-item text-danger" href="{{ path('app_logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
                         </ul>
                     </div>
                 {% else %}

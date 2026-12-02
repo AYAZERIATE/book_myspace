@@ -3,14 +3,269 @@
 {% block title %}Rooms{% endblock %}
 
 {% block body %}
+
 <style>
+    .rooms-page {
+        --rooms-ivory: #f8f6f1;
+        --rooms-paper: #fffdf9;
+        --rooms-ink: #22201c;
+        --rooms-muted: #706b62;
+        --rooms-gold: #a88b57;
+        --rooms-line: #ded8cd;
+
+        background: var(--rooms-ivory);
+        color: var(--rooms-ink);
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .rooms-hero {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: clamp(4rem, 9vw, 7rem) 1.5rem clamp(2.5rem, 5vw, 4rem);
+        text-align: center;
+    }
+
+    .rooms-eyebrow {
+        margin: 0 0 1.25rem;
+        color: var(--rooms-gold);
+        font-size: .7rem;
+        font-weight: 600;
+        letter-spacing: .22em;
+        text-transform: uppercase;
+    }
+
+    .rooms-hero h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+        font-weight: 400;
+        letter-spacing: -.04em;
+        line-height: 1;
+    }
+
+    .rooms-rule {
+        width: 42px;
+        height: 1px;
+        margin: 1.75rem auto 1.5rem;
+        background: var(--rooms-gold);
+    }
+
+    .rooms-hero p.rooms-lead {
+        margin: 0;
+        color: var(--rooms-muted);
+        line-height: 1.8;
+    }
+
+    .rooms-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.25rem, 2.5vw, 2rem);
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 1.5rem clamp(4.5rem, 9vw, 8rem);
+    }
+
+    .rooms-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--rooms-paper);
+        border: 1px solid var(--rooms-line);
+        box-shadow: 0 14px 28px -16px rgba(34, 32, 28, .22);
+        transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .rooms-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 30px 50px -22px rgba(34, 32, 28, .35);
+    }
+
+    .rooms-card__image {
+        position: relative;
+        aspect-ratio: 3 / 2;
+        overflow: hidden;
+        background: var(--rooms-line);
+    }
+
+    .rooms-card__image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .6s ease;
+    }
+
+    .rooms-card:hover .rooms-card__image img {
+        transform: scale(1.035);
+    }
+
+    .rooms-card__status {
+        position: absolute;
+        top: .9rem;
+        left: .9rem;
+        padding: .3rem .7rem;
+        background: var(--rooms-paper);
+        color: var(--rooms-ink);
+        font-size: .62rem;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+    }
+
+    .rooms-card__content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: clamp(1.5rem, 2.5vw, 2rem);
+    }
+
+    .rooms-card__type {
+        margin: 0 0 .6rem;
+        color: var(--rooms-gold);
+        font-size: .66rem;
+        font-weight: 600;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+    }
+
+    .rooms-card h2 {
+        margin: 0 0 .75rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+        font-weight: 400;
+        letter-spacing: -.01em;
+    }
+
+    .rooms-card__meta {
+        margin: 0 0 .35rem;
+        color: var(--rooms-muted);
+        font-size: .92rem;
+        line-height: 1.6;
+    }
+
+    .rooms-card__footer {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: auto;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--rooms-line);
+    }
+
+    .rooms-card__price {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.35rem;
+    }
+
+    .rooms-card__price small {
+        color: var(--rooms-muted);
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: .75rem;
+    }
+
+    .rooms-card__phone {
+        color: var(--rooms-muted);
+        font-size: .8rem;
+        white-space: nowrap;
+    }
+
+    .rooms-empty {
+        grid-column: 1 / -1;
+        padding: 3rem 1.5rem;
+        border-top: 1px solid var(--rooms-line);
+        border-bottom: 1px solid var(--rooms-line);
+        color: var(--rooms-muted);
+        text-align: center;
+    }
+
+    @media (max-width: 991.98px) {
+        .rooms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 575.98px) {
+        .rooms-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce), (hover: none) {
+        .rooms-card,
+        .rooms-card__image img { transition: none; }
+        .rooms-card:hover { transform: none; }
+    }
 </style>
 
-<div class="example-wrapper">
-    <h1>Rooms</h1>
-<div class="RoomsNam">
+<main class="rooms-page">
 
-</div>
-    
-</div>
+    <header class="rooms-hero">
+        <p class="rooms-eyebrow">Book My Space</p>
+        <h1>Our Rooms</h1>
+        <div class="rooms-rule" aria-hidden="true"></div>
+        <p class="rooms-lead">
+            Meeting, conference and training rooms, ready to host
+            the work that matters most.
+        </p>
+    </header>
+
+    <section class="rooms-grid" aria-label="Rooms">
+
+        {% for room in rooms %}
+
+            {% set img = room.image
+                ? ('.' in room.image ? room.image : room.image ~ '.jpg')
+                : null %}
+
+            <article class="rooms-card">
+
+                <div class="rooms-card__image">
+                    {% if img %}
+                        <img
+                            src="{{ asset('assets/spark/images/' ~ img) }}"
+                            alt="{{ room.name }}"
+                            loading="lazy"
+                        >
+                    {% endif %}
+                    <span class="rooms-card__status">{{ room.statut }}</span>
+                </div>
+
+                <div class="rooms-card__content">
+
+                    <p class="rooms-card__type">{{ room.type }}</p>
+
+                    <h2>{{ room.name }}</h2>
+
+                    {% if room.space %}
+                        <p class="rooms-card__meta">{{ room.space.name }}</p>
+                    {% endif %}
+
+                    {% if room.location %}
+                        <p class="rooms-card__meta">{{ room.location }}</p>
+                    {% endif %}
+
+                    <p class="rooms-card__meta">Up to {{ room.ability }} people</p>
+
+                    <div class="rooms-card__footer">
+                        <span class="rooms-card__price">
+                            {{ room.pricePerHour|number_format(0, '.', ' ') }} MAD
+                            <small>/ hour</small>
+                        </span>
+
+                        {% if room.callNumber %}
+                            <span class="rooms-card__phone">{{ room.callNumber }}</span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <p class="rooms-empty">Rooms will appear here soon.</p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
 {% endblock %}
